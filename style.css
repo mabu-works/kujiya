@@ -1,7 +1,7 @@
 /* ============================================================
-   くじや スタイルシート
-   構成: 1. デザイントークン / 2. ベース / 3. レイアウト /
-         4. コンポーネント / 5. 印刷 / 6. 動きを減らす設定
+   🎲 くじや スタイルシート
+   構成: デザイントークン / ベース / レイアウト /
+         コンポーネント / 印刷 / 動きを減らす設定
    コントラスト: 通常文字は両テーマとも 4.5:1 以上を計算で確認済み。
    - ダーク: 本文 #ecf1f8 / 背景 #0a0f1c = 16.85, 補助 #9db1c7 / カード #111a2c = 7.90
    - ライト: 本文 #17263e / 背景 #f3f5fa = 13.92, 補助 #5b6f88 / カード #ffffff = 5.15
@@ -13,7 +13,7 @@
      ライト #3355aa/#0f766e (白面で 6.95 / 5.47) とした
    ============================================================ */
 
-/* ---------- 1. デザイントークン ---------- */
+/* ---------- 🎨 デザイントークン ---------- */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -50,7 +50,7 @@
   color-scheme: light;
 }
 
-/* ---------- 2. ベース ---------- */
+/* ---------- 🧱 ベース ---------- */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -79,15 +79,15 @@ body {
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 
-/* ---------- 3. レイアウト ---------- */
+/* ---------- 📐 レイアウト ---------- */
 main {
   max-width: var(--content-width); margin: 0 auto; padding: 0.8rem;
   display: flex; flex-direction: column; gap: 0.9rem;
 }
 .hero { text-align: center; padding: 1.4rem 1rem 0.4rem; }
 
-/* ---------- 4. コンポーネント ---------- */
-/* トップバー */
+/* ---------- 🧩 コンポーネント ---------- */
+/* 🔝 トップバー */
 .topbar {
   position: sticky; top: 0; z-index: 50; background: var(--bar-bg);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -107,7 +107,7 @@ main {
 :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
-/* ヘッダー */
+/* 🏷️ ヘッダー */
 .hero h1 {
   margin: 0; font-size: 2rem; letter-spacing: 0.08em;
   background: linear-gradient(92deg, var(--grad-1), var(--grad-2));
@@ -116,7 +116,7 @@ main {
 }
 .tagline { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.95rem; }
 
-/* カード */
+/* 🃏 カード */
 .card {
   background: var(--panel); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 1.1rem; box-shadow: var(--shadow);
@@ -130,7 +130,7 @@ main {
 .card p { margin: 0 0 0.6rem; }
 .card p:last-child { margin-bottom: 0; }
 
-/* 参加者入力 */
+/* 📝 参加者入力 */
 textarea {
   width: 100%; padding: 0.6rem 0.7rem; font-size: 1rem;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -142,7 +142,7 @@ textarea:focus, .draw-controls input[type="number"]:focus {
   box-shadow: 0 0 0 3px rgba(106, 141, 255, 0.25);
 }
 
-/* 抽選 */
+/* 🎯 抽選 */
 .draw-controls { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; }
 .draw-controls label { font-weight: 700; }
 .draw-controls input[type="number"] {
@@ -170,7 +170,7 @@ textarea:focus, .draw-controls input[type="number"]:focus {
   text-align: center; word-break: break-all;
 }
 
-/* ボタン */
+/* 🔘 ボタン */
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.5rem; }
 .actions .btn { flex: 1 1 8rem; }
 .btn {
@@ -189,13 +189,13 @@ textarea:focus, .draw-controls input[type="number"]:focus {
 .btn-primary:hover:not(:disabled) { border-color: transparent; filter: brightness(1.1); }
 .note { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0; min-height: 1.1em; }
 
-/* 履歴 */
+/* 📜 履歴 */
 .history-list { margin: 0; padding-left: 1.4rem; }
 .history-list li { padding: 0.35rem 0; border-bottom: 1px dashed var(--border); }
 .history-list .winners { font-weight: 700; }
 .history-list .time { color: var(--muted); font-size: 0.82rem; margin-left: 0.5rem; white-space: nowrap; }
 
-/* フッター (ブランド + 説明 + ナビ) */
+/* 🔻 フッター (ブランド + 説明 + ナビ) */
 .site-footer { border-top: 1px solid var(--border); margin-top: 0.4rem; }
 .footer-in {
   max-width: var(--content-width); margin: 0 auto; padding: 20px 1rem 30px;
@@ -208,7 +208,7 @@ textarea:focus, .draw-controls input[type="number"]:focus {
 .footer-nav a { color: var(--muted); text-decoration: none; }
 .footer-nav a:hover { color: var(--text); text-decoration: underline; }
 
-/* ---------- 5. 印刷 ---------- */
+/* ---------- 🖨️ 印刷 ---------- */
 .print-title { display: none; }
 @media print {
   body { background: #ffffff; color: #000000; }
@@ -224,7 +224,7 @@ textarea:focus, .draw-controls input[type="number"]:focus {
   }
 }
 
-/* ---------- 6. 動きを減らす設定 ---------- */
+/* ---------- ♿ 動きを減らす設定 ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }

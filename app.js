@@ -42,12 +42,12 @@ function saveData() {
       Core.DATA_KEY,
       JSON.stringify(Core.buildSaveData(participantsArea.value, winnerCountInput.value))
     );
-  } catch (e) { /* 保存できなくても利用自体は継続できる */ }
+  } catch (e) { /* 💾 保存できなくても利用自体は継続できる */ }
 }
 
 // 🗑️ 自動保存を消去する
 function clearSavedData() {
-  try { localStorage.removeItem(Core.DATA_KEY); } catch (e) { /* 同上 */ }
+  try { localStorage.removeItem(Core.DATA_KEY); } catch (e) { /* 💾 同上 */ }
 }
 
 // 🔄 保存済みのリストと設定を復元する
@@ -249,7 +249,7 @@ updateButtons();
   function apply(theme) {
     root.setAttribute("data-theme", theme);
     var btn = document.getElementById("themeToggle");
-    /* アイコン表示は CSS が data-theme で切り替える */
+    /* 🎨 アイコン表示は CSS が data-theme で切り替える */
   }
   var current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {
@@ -261,7 +261,7 @@ updateButtons();
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       apply(next);
-      try { localStorage.setItem(Core.THEME_KEY, next); } catch (e) { /* 保存できなくても切り替え自体は有効 */ }
+      try { localStorage.setItem(Core.THEME_KEY, next); } catch (e) { /* 💾 保存できなくても切り替え自体は有効 */ }
     });
   }
 })();
