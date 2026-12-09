@@ -63,7 +63,7 @@
 | `sw.js` | Service Worker |
 | `manifest.webmanifest` | PWA マニフェスト |
 | `icons/` | アイコン |
-| `test/` | 単体テスト（node:test） |
+| `tests/` | 単体テスト（node:test） |
 | `windows/` | Windows 版（.NET 8 / WinForms） |
 
 ## 🔗 関連
