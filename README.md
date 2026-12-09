@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.0.0 |
+| バージョン | 1.1.0 |
 | 状態 | 公開中 |
 | 稼働先 | [kujiya.vercel.app](https://kujiya.vercel.app)（Vercel、静的配信） |
 | 実装 | 素の HTML / CSS / JavaScript（ビルド不要の静的サイト）＋ Windows 版（.NET 8 / WinForms） |
@@ -49,7 +49,7 @@
 - 抽選は Fisher-Yates シャッフル後に先頭から当選人数分を取る方式で、当選者の重複はありません。
 - シャッフル演出は約1.8秒間、50ミリ秒間隔で候補の名前をランダムに切り替えて表示します。
 - 入力内容はブラウザ内でのみ処理され、サーバーには何も送信されません（自動保存も localStorage のみ）。
-- Service Worker（sw.js）が同一オリジンの GET をキャッシュします（キャッシュ名: kujiya-v1）。
+- Service Worker（sw.js）が同一オリジンの GET をキャッシュします（キャッシュ名: kujiya-v2）。
 - 抽選の純粋ロジックは `js/draw-core.js` に分離してあり、`npm test` で単体テストできます。
 
 ## 📁 ファイル構成

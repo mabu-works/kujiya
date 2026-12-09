@@ -1,4 +1,19 @@
-/* 🎨 配色（ダークが既定） */
+/* ============================================================
+   くじや スタイルシート
+   構成: 1. デザイントークン / 2. ベース / 3. レイアウト /
+         4. コンポーネント / 5. 印刷 / 6. 動きを減らす設定
+   コントラスト: 通常文字は両テーマとも 4.5:1 以上を計算で確認済み。
+   - ダーク: 本文 #ecf1f8 / 背景 #0a0f1c = 16.85, 補助 #9db1c7 / カード #111a2c = 7.90
+   - ライト: 本文 #17263e / 背景 #f3f5fa = 13.92, 補助 #5b6f88 / カード #ffffff = 5.15
+   - 主要ボタン: 白文字 / #2f4bc0 = 7.27, 白文字 / #0b6b62 = 6.38
+     (従来の #6a8dff / #2dd4bf グラデーションは白文字で 3.06 / 1.86 のため、
+      同系の濃色を主要ボタンの背景専用トークンとして分けた)
+   - シャッフル表示のグラデーション文字はテーマ別トークンで
+     ダーク #6a8dff/#2dd4bf (カード面で 5.68 / 9.34)、
+     ライト #3355aa/#0f766e (白面で 6.95 / 5.47) とした
+   ============================================================ */
+
+/* ---------- 1. デザイントークン ---------- */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -8,13 +23,19 @@
   --muted: #9db1c7;
   --accent: #6a8dff;
   --accent-2: #2dd4bf;
+  --grad-1: #6a8dff;
+  --grad-2: #2dd4bf;
+  --primary-1: #2f4bc0;
+  --primary-2: #0b6b62;
+  --on-primary: #ffffff;
   --ok: #34c759;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --bar-bg: rgba(10, 15, 28, 0.82);
+  --content-width: 680px;
+  --radius: 16px;
+  --radius-sm: 12px;
   color-scheme: dark;
 }
-
-/* ☀️ ライトテーマ */
 :root[data-theme="light"] {
   --bg: #f3f5fa;
   --panel: #ffffff;
@@ -22,13 +43,16 @@
   --border: #d5dfec;
   --text: #17263e;
   --muted: #5b6f88;
+  --grad-1: #3355aa;
+  --grad-2: #0f766e;
   --shadow: 0 8px 24px rgba(30, 50, 90, 0.10);
   --bar-bg: rgba(243, 245, 250, 0.88);
   color-scheme: light;
 }
 
+/* ---------- 2. ベース ---------- */
 * { box-sizing: border-box; }
-
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
@@ -42,307 +66,166 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skip-link {
+  position: absolute; left: 16px; top: -48px; z-index: 100;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 8px 16px; text-decoration: none; font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
 
-/* 🧭 上部バー */
+/* ---------- 3. レイアウト ---------- */
+main {
+  max-width: var(--content-width); margin: 0 auto; padding: 0.8rem;
+  display: flex; flex-direction: column; gap: 0.9rem;
+}
+.hero { text-align: center; padding: 1.4rem 1rem 0.4rem; }
+
+/* ---------- 4. コンポーネント ---------- */
+/* トップバー */
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--bar-bg);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  position: sticky; top: 0; z-index: 50; background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
-
 .topbar-in {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 0 0.8rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 52px;
+  max-width: var(--content-width); margin: 0 auto; padding: 0 0.8rem;
+  display: flex; align-items: center; justify-content: space-between; min-height: 52px;
 }
-
-.brand {
-  color: var(--text);
-  font-weight: 800;
-  font-size: 1.05rem;
-  text-decoration: none;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
+.brand { color: var(--text); font-weight: 800; font-size: 1.05rem; text-decoration: none; letter-spacing: 0.06em; white-space: nowrap; }
 .theme-toggle {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  width: 36px;
-  height: 36px;
-  font-size: 1rem;
-  cursor: pointer;
-  color: var(--text);
-  line-height: 1;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 999px;
+  width: 36px; height: 36px; cursor: pointer; color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; padding: 0;
 }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
-.site-header {
-  text-align: center;
-  padding: 1.4rem 1rem 0.4rem;
+/* ヘッダー */
+.hero h1 {
+  margin: 0; font-size: 2rem; letter-spacing: 0.08em;
+  background: linear-gradient(92deg, var(--grad-1), var(--grad-2));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--grad-1);
 }
+.tagline { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.95rem; }
 
-.site-header h1 {
-  margin: 0;
-  font-size: 2rem;
-  letter-spacing: 0.08em;
-  background: linear-gradient(92deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
-}
-
-.tagline {
-  margin: 0.1rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-main {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 0.8rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-/* 🃏 カード */
+/* カード */
 .card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.1rem;
-  box-shadow: var(--shadow);
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.1rem; box-shadow: var(--shadow);
 }
-
-.card h2 {
-  margin: 0 0 0.7rem;
-  font-size: 1.05rem;
-  position: relative;
-  padding-left: 0.75rem;
-}
-
+.card h2 { margin: 0 0 0.7rem; font-size: 1.05rem; position: relative; padding-left: 0.75rem; }
 .card h2::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.15em;
-  bottom: 0.15em;
-  width: 4px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  content: ""; position: absolute; left: 0; top: 0.15em; bottom: 0.15em;
+  width: 4px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--grad-1), var(--grad-2));
 }
-
 .card p { margin: 0 0 0.6rem; }
 .card p:last-child { margin-bottom: 0; }
 
-/* 📝 参加者入力欄 */
+/* 参加者入力 */
 textarea {
-  width: 100%;
-  padding: 0.6rem 0.7rem;
-  font-size: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel-2);
-  color: var(--text);
-  font-family: inherit;
-  resize: vertical;
+  width: 100%; padding: 0.6rem 0.7rem; font-size: 1rem;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--panel-2); color: var(--text); font-family: inherit; resize: vertical;
 }
-
-/* 💡 プレースホルダはブラウザ既定色だと薄くて読みにくいため、補助文字色で明示する（入力文字よりは弱く、両テーマでコントラスト4.5以上） */
 textarea::placeholder { color: var(--muted); opacity: 1; }
-
-textarea:focus,
-.draw-controls input[type="number"]:focus {
-  outline: none;
-  border-color: var(--accent);
+textarea:focus, .draw-controls input[type="number"]:focus {
+  outline: none; border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(106, 141, 255, 0.25);
 }
 
-.draw-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.7rem;
-}
-
+/* 抽選 */
+.draw-controls { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; }
 .draw-controls label { font-weight: 700; }
-
 .draw-controls input[type="number"] {
-  width: 5.5rem;
-  padding: 0.55rem 0.7rem;
-  font-size: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel-2);
-  color: var(--text);
+  width: 5.5rem; padding: 0.55rem 0.7rem; font-size: 1rem;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--panel-2); color: var(--text);
 }
-
 .note-inline { color: var(--muted); }
-
-/* 🎲 抽選表示 */
 .shuffle-display {
-  text-align: center;
-  font-size: 1.6rem;
-  font-weight: 800;
-  min-height: 2.6rem;
+  text-align: center; font-size: 1.6rem; font-weight: 800; min-height: 2.6rem;
   margin: 0.4rem 0 0.6rem;
-  background: linear-gradient(92deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
+  background: linear-gradient(92deg, var(--grad-1), var(--grad-2));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--grad-1);
   word-break: break-all;
 }
-
 .shuffle-display.is-shuffling { opacity: 0.85; }
-
 .result-area { margin-bottom: 0.6rem; }
-
 .result-area:empty { display: none; }
-
-/* 🏆 当選者一覧 */
-.result-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
+.result-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
 .result-list li {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel-2);
-  color: var(--text);
-  padding: 0.55rem 0.8rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-  text-align: center;
-  word-break: break-all;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--panel-2); color: var(--text);
+  padding: 0.55rem 0.8rem; font-size: 1.15rem; font-weight: 700;
+  text-align: center; word-break: break-all;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 0.5rem;
-}
-
+/* ボタン */
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.5rem; }
 .actions .btn { flex: 1 1 8rem; }
-
-/* 🔘 ボタン */
 .btn {
-  appearance: none;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
-  cursor: pointer;
-  background: var(--panel-2);
-  color: var(--text);
+  appearance: none; border: 1px solid var(--border); border-radius: 14px;
+  padding: 0.6rem 1rem; font-size: 1rem; cursor: pointer;
+  background: var(--panel-2); color: var(--text);
   transition: border-color 0.15s ease, filter 0.15s ease;
 }
-
 .btn:hover:not(:disabled) { border-color: var(--accent); }
-
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #ffffff;
-  border-color: transparent;
-  font-weight: 700;
-  font-size: 1.15rem;
-  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, var(--primary-1), var(--primary-2));
+  color: var(--on-primary); border-color: transparent; font-weight: 700;
+  font-size: 1.15rem; padding: 0.75rem 1rem;
 }
+.btn-primary:hover:not(:disabled) { border-color: transparent; filter: brightness(1.1); }
+.note { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0; min-height: 1.1em; }
 
-.btn-primary:hover:not(:disabled) {
-  border-color: transparent;
-  filter: brightness(1.1);
-}
-
-.note {
-  color: var(--muted);
-  font-size: 0.88rem;
-  margin: 0.3rem 0 0;
-  min-height: 1.1em;
-}
-
-/* 🕘 履歴一覧 */
-.history-list {
-  margin: 0;
-  padding-left: 1.4rem;
-}
-
-.history-list li {
-  padding: 0.35rem 0;
-  border-bottom: 1px dashed var(--border);
-}
-
+/* 履歴 */
+.history-list { margin: 0; padding-left: 1.4rem; }
+.history-list li { padding: 0.35rem 0; border-bottom: 1px dashed var(--border); }
 .history-list .winners { font-weight: 700; }
+.history-list .time { color: var(--muted); font-size: 0.82rem; margin-left: 0.5rem; white-space: nowrap; }
 
-.history-list .time {
-  color: var(--muted);
-  font-size: 0.82rem;
-  margin-left: 0.5rem;
-  white-space: nowrap;
+/* フッター (ブランド + 説明 + ナビ) */
+.site-footer { border-top: 1px solid var(--border); margin-top: 0.4rem; }
+.footer-in {
+  max-width: var(--content-width); margin: 0 auto; padding: 20px 1rem 30px;
+  text-align: center; color: var(--muted); font-size: 0.85rem;
+  display: grid; gap: 6px; justify-items: center;
 }
+.footer-brand { margin: 0; color: var(--text); font-weight: 800; font-size: 1rem; }
+.footer-desc { margin: 0; }
+.footer-nav { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+.footer-nav a { color: var(--muted); text-decoration: none; }
+.footer-nav a:hover { color: var(--text); text-decoration: underline; }
 
-.site-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.85rem;
-  padding: 0.6rem 1rem 1.6rem;
-}
-
-/* 🖨️ 印刷用見出しは画面では非表示 */
+/* ---------- 5. 印刷 ---------- */
 .print-title { display: none; }
-
-/* 🖨️ 印刷：入力UIを隠し、抽選結果（当選者）だけを紙面に出す */
 @media print {
   body { background: #ffffff; color: #000000; }
-  .topbar,
-  .site-header,
-  .site-footer,
-  #participantsCard,
-  #historyCard,
-  #aboutCard,
-  #drawCard h2,
-  .draw-controls,
-  .shuffle-display,
-  .actions,
-  .note { display: none !important; }
+  .topbar, .site-header, .site-footer, #participantsCard, #historyCard, #aboutCard,
+  #drawCard h2, .draw-controls, .shuffle-display, .actions, .note, .skip-link { display: none !important; }
   main { max-width: none; padding: 0; display: block; }
-  .card {
-    background: #ffffff;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-  }
-  .print-title {
-    display: block !important;
-    font-size: 1.4rem;
-    margin: 0 0 1rem;
-    color: #000000;
-  }
+  .card { background: #ffffff; border: none; box-shadow: none; padding: 0; }
+  .print-title { display: block !important; font-size: 1.4rem; margin: 0 0 1rem; color: #000000; }
   .result-area { margin: 0; }
   .result-list li {
-    border: 1px solid #000000;
-    background: #ffffff;
-    color: #000000;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    border: 1px solid #000000; background: #ffffff; color: #000000;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
+}
+
+/* ---------- 6. 動きを減らす設定 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
 }

@@ -249,7 +249,7 @@ updateButtons();
   function apply(theme) {
     root.setAttribute("data-theme", theme);
     var btn = document.getElementById("themeToggle");
-    if (btn) btn.textContent = theme === "light" ? "☀️" : "🌙";
+    /* アイコン表示は CSS が data-theme で切り替える */
   }
   var current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {

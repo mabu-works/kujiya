@@ -3,7 +3,7 @@
 // ==========================================
 
 // 🗂️ キャッシュ名とオフライン対象ファイル
-const CACHE_NAME = "kujiya-v1";
+const CACHE_NAME = "kujiya-v2";
 const CORE = [
   "./",
   "./index.html",

@@ -10,7 +10,6 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <script>
-// 🌙 保存済みテーマを先に適用する（ちらつき防止）
 try {
   var savedTheme = localStorage.getItem("kujiya-theme");
   if (savedTheme === "light" || savedTheme === "dark") {
@@ -21,23 +20,28 @@ try {
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- 🧭 上部バー -->
-<nav class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="#">くじや</a>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
-  </div>
-</nav>
+<a class="skip-link" href="#main">本文へスキップ</a>
 
 <header class="site-header">
-  <h1>くじや</h1>
-  <p class="tagline">抽選ツール</p>
+  <nav class="topbar" aria-label="サイト内ナビゲーション">
+    <div class="topbar-in">
+      <a class="brand" href="#top">くじや</a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
+        <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="hero" id="top">
+    <h1>くじや</h1>
+    <p class="tagline">抽選ツール</p>
+  </div>
 </header>
 
-<main>
-  <!-- 👥 参加者カード -->
-  <section class="card" id="participantsCard">
-    <h2>参加者（<span id="participantCount">0</span>人）</h2>
+<main id="main">
+  <section class="card" id="participantsCard" aria-labelledby="participants-title">
+    <h2 id="participants-title">参加者（<span id="participantCount">0</span>人）</h2>
+    <label class="visually-hidden" for="participantsArea">参加者リスト</label>
     <textarea id="participantsArea" rows="10" placeholder="1行に1人ずつ入力してください（貼り付け対応）&#10;例：&#10;田中&#10;佐藤&#10;鈴木"></textarea>
     <p class="note">空行は無視されます。同名でも別々の人として扱います（同姓同名対応）。参加者リストと当選人数はこのブラウザに自動保存され、次回開いたときに復元されます。「リストをクリア」を押すと保存も消えます。</p>
     <div class="actions">
@@ -46,9 +50,8 @@ try {
     </div>
   </section>
 
-  <!-- 🎲 抽選カード -->
-  <section class="card draw-card" id="drawCard">
-    <h2>抽選</h2>
+  <section class="card draw-card" id="drawCard" aria-labelledby="draw-title">
+    <h2 id="draw-title">抽選</h2>
     <h3 class="print-title">当選者</h3>
     <div class="draw-controls">
       <label for="winnerCount">当選人数</label>
@@ -68,9 +71,8 @@ try {
     <p class="note">「当選者を除いて再抽選」は、これまでの抽選で当選した人を候補から外して抽選します。</p>
   </section>
 
-  <!-- 🕘 履歴カード -->
-  <section class="card" id="historyCard">
-    <h2>抽選履歴</h2>
+  <section class="card" id="historyCard" aria-labelledby="history-title">
+    <h2 id="history-title">抽選履歴</h2>
     <ol id="historyList" class="history-list"></ol>
     <p id="historyEmpty" class="note">まだ履歴はありません。</p>
     <div class="actions">
@@ -78,23 +80,29 @@ try {
     </div>
   </section>
 
-  <!-- ℹ️ ルーレットとの違い -->
-  <section class="card" id="aboutCard">
-    <h2>ルーレット（ルレット）との違い</h2>
+  <section class="card" id="aboutCard" aria-labelledby="about-title">
+    <h2 id="about-title">ルーレット（ルレット）との違い</h2>
     <p>「くじや」は、参加者リストから<strong>複数人を一度に選ぶ「当選者抽選」</strong>向けのツールです。プレゼント企画の当選者決めや、順番・担当をまとめて決めたいときに向いています。当選人数を指定でき、当選者が重複することはありません。過去の当選者を除いた再抽選もできます。</p>
     <p>一方、<strong>ルーレットは1つの項目を楽しく選ぶ</strong>ためのものです。「今日の晩ごはんはどれ？」のように、候補の中から1つをホイールを回して決める演出を楽しみたいときはルーレットが向いています。</p>
   </section>
 </main>
 
 <footer class="site-footer">
-  <!-- 📄 ページ下部 -->
-  <p>くじや — 入力内容はブラウザ内でのみ処理されます</p>
+  <div class="footer-in">
+    <p class="footer-brand">くじや</p>
+    <p class="footer-desc">参加者リストから複数人を一度に選べる当選者抽選ツール。入力内容はブラウザ内でのみ処理されます。</p>
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <a href="#participants-title">参加者</a>
+      <a href="#draw-title">抽選</a>
+      <a href="#history-title">抽選履歴</a>
+      <a href="#about-title">ルーレットとの違い</a>
+    </nav>
+  </div>
 </footer>
 
 <script src="js/draw-core.js"></script>
 <script src="app.js"></script>
 <script>
-// 📦 Service Worker を登録する
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("sw.js").catch(() => {});
